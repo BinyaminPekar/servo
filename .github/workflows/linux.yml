@@ -137,13 +137,13 @@ jobs:
       profile: ${{ inputs.profile }}
       build-args: ${{ inputs.build-args }}
       wpt: ${{ inputs.wpt }}
-      number-of-wpt-chunks: ${{ inputs.number-of-wpt-chunks }}
+      number-of-wpt-chunks: ${{ fromJSON(inputs.number-of-wpt-chunks) }}
       unit-tests: ${{ inputs.unit-tests }}
       devtools-tests: ${{ inputs.devtools-tests }}
       build-libservo: ${{ inputs.build-libservo }}
       wpt-args: ${{ inputs.wpt-args }}
       bencher: ${{ inputs.bencher }}
-      coverage: ${{ inputs.coverage }}
+      coverage: ${{ inputs.coverage || false }}
       capi: ${{ inputs.capi }}
       upload-capi: ${{ inputs.upload-capi }}
       perf-analysis: ${{ inputs.bencher && inputs.profile == 'checked-release' && github.event_name != 'workflow_dispatch' && github.event_name != 'merge_group' }}
